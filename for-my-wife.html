@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All the Ways I Love You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF5EA;
+    --paper-warm: #F3E9D8;
+    --ink: #2B1B17;
+    --wine: #7A2E38;
+    --gold: #B8874A;
+    --rose: #E7CFC7;
+    --sage: #97A583;
+    --shadow: rgba(43, 27, 23, 0.18);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* subtle paper texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184,135,74,0.05), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(122,46,56,0.04), transparent 40%);
+    z-index: 0;
+  }
+
+  .display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .script {
+    font-family: 'Caveat', cursive;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6vh 6vw;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    color: var(--wine);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: riseIn 1s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(2.6rem, 8vw, 5.2rem);
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.05;
+    opacity: 0;
+    animation: riseIn 1s ease forwards 0.5s;
+  }
+
+  .hero h1 span {
+    color: var(--wine);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .hero p {
+    max-width: 42ch;
+    margin: 1.6rem auto 0;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: #4a3a34;
+    opacity: 0;
+    animation: riseIn 1s ease forwards 0.9s;
+  }
+
+  .hero-scroll {
+    margin-top: 3rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    color: var(--gold);
+    opacity: 0;
+    animation: riseIn 1s ease forwards 1.3s, bob 2.4s ease-in-out infinite 2.3s;
+  }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section.wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 5rem 6vw;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 3.2rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Caveat', cursive;
+    color: var(--wine);
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .section-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .section-head .rule {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  /* ---------- CORKBOARD / NOTE GRID ---------- */
+  .board {
+    background: var(--paper-warm);
+    border-radius: 18px;
+    padding: 3rem 2rem;
+    box-shadow: inset 0 0 40px rgba(122,46,56,0.05);
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2rem 1.6rem;
+  }
+
+  .note {
+    perspective: 1200px;
+    height: 190px;
+    cursor: pointer;
+  }
+
+  .note-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .note.flipped .note-inner {
+    transform: rotateY(180deg);
+  }
+
+  .note-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 4px;
+    padding: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 18px var(--shadow);
+  }
+
+  .note-front {
+    background: #fff;
+    background-image: linear-gradient(#fff, #fff);
+    border-top: 26px solid var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--wine);
+  }
+
+  .note:nth-child(2n) .note-front { border-top-color: #DDE3CC; }
+  .note:nth-child(3n) .note-front { border-top-color: #EAD9B7; }
+  .note:nth-child(4n) .note-front { border-top-color: var(--rose); }
+
+  .note-front::before {
+    content: "📌";
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.1rem;
+  }
+
+  .note-back {
+    background: var(--wine);
+    color: var(--paper);
+    transform: rotateY(180deg);
+    font-family: 'Lora', serif;
+    font-size: 1.02rem;
+    font-style: italic;
+  }
+
+  .note:nth-child(odd) { transform: rotate(-1.4deg); }
+  .note:nth-child(even) { transform: rotate(1.2deg); }
+  .note:hover { transform: scale(1.03) rotate(0deg); transition: transform 0.3s ease; }
+
+  .note-hint {
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-top: 1.6rem;
+  }
+
+  /* ---------- TIMELESS / FOREVER SECTION ---------- */
+  .forever {
+    background: linear-gradient(180deg, transparent, rgba(122,46,56,0.04));
+  }
+
+  .forever-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .forever-list li {
+    background: #fff;
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.6rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.08rem;
+    box-shadow: 0 4px 14px var(--shadow);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .forever-list li.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- LETTER / CLOSING ---------- */
+  .letter {
+    background: #fff;
+    border-radius: 4px;
+    padding: 3.5rem clamp(1.5rem, 6vw, 4rem);
+    box-shadow: 0 14px 40px var(--shadow);
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .letter::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--wine), var(--gold), var(--rose));
+    border-radius: 4px 4px 0 0;
+  }
+
+  .letter p {
+    font-size: 1.08rem;
+    margin: 0 0 1.2rem;
+  }
+
+  .letter .sign-off {
+    margin-top: 2.2rem;
+    font-family: 'Caveat', cursive;
+    font-size: 2.1rem;
+    color: var(--wine);
+  }
+
+  footer {
+    text-align: center;
+    padding: 3rem 1rem 4rem;
+    font-family: 'Caveat', cursive;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <span class="hero-eyebrow">a small website, for one very specific reader</span>
+    <h1 class="display">Every way I love <span>you</span></h1>
+    <p>Not a complete list — that one doesn't exist. Just today's proof, written down so it can't be forgotten or taken back.</p>
+    <div class="hero-scroll">↓ open a few notes ↓</div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">the little things</span>
+      <h2 class="display">Ordinary days, on purpose</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="board">
+      <div class="notes-grid" id="grid-little"></div>
+      <p class="note-hint">tap a note to unpin it</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">in the hard moments</span>
+      <h2 class="display">When it isn't easy</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="board">
+      <div class="notes-grid" id="grid-hard"></div>
+      <p class="note-hint">tap a note to unpin it</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">just because you're you</span>
+      <h2 class="display">Reasons with no occasion</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="board">
+      <div class="notes-grid" id="grid-you"></div>
+      <p class="note-hint">tap a note to unpin it</p>
+    </div>
+  </section>
+
+  <section class="wrap forever">
+    <div class="section-head">
+      <span class="section-eyebrow">for always</span>
+      <h2 class="display">The kind that doesn't fade</h2>
+      <div class="rule"></div>
+    </div>
+    <ul class="forever-list" id="forever-list"></ul>
+  </section>
+
+  <section class="wrap">
+    <div class="letter">
+      <p class="script" style="font-size:1.5rem; color:var(--wine); margin-bottom:1.6rem;">My love,</p>
+      <p>If you're reading this, it means I built you a small, slightly ridiculous website instead of just saying all this out loud — mostly because some things are easier to mean when you've had time to choose the words carefully.</p>
+      <p>So here it is, in writing, where it can't be misheard or forgotten: I love you in the ordinary hours and the hard ones, in the version of you today and every version still to come. This page will get old. That won't.</p>
+      <p class="sign-off">— yours, always</p>
+    </div>
+  </section>
+
+  <footer>made with love (and a little bit of code) 🤍</footer>
+
+<script>
+  const notesData = {
+    'grid-little': [
+      { front: "I make your coffee before you even ask", back: "Because knowing exactly how you take it is its own kind of love language." },
+      { front: "I save you the last bite", back: "Every single time. No exceptions. That's the rule." },
+      { front: "I still laugh at your jokes", back: "Especially the bad ones. Especially the ones you've told four times." },
+      { front: "I notice the small things", back: "New haircut, tired eyes, a good day hiding behind a quiet one — I see it." }
+    ],
+    'grid-hard': [
+      { front: "I show up, even without the right words", back: "I'd rather sit with you in the hard thing than pretend I have a fix for it." },
+      { front: "I don't walk away when it's difficult", back: "Difficult is just part of us now, and I'm not going anywhere." },
+      { front: "I hold space for your bad days", back: "You don't have to perform okay for me. Never have." },
+      { front: "I choose patience on the short-tempered days", back: "Mine and yours both. We're both allowed to have one." }
+    ],
+    'grid-you': [
+      { front: "I text you for no reason", back: "Just to say I'm thinking of you, which is true more often than you know." },
+      { front: "I still get a little nervous around you", back: "After all this time. You'd think that would've worn off by now." },
+      { front: "I love the version of you no one else sees", back: "Messy hair, off-key singing, half-finished sentences — that one's my favorite." },
+      { front: "I'm proud of you, loudly, to other people", back: "I talk about you like you're the best thing that ever happened to me. Because you are." }
+    ]
+  };
+
+  const foreverData = [
+    "I want to grow old clumsily beside you — grey hair, bad knees, all of it.",
+    "Every version of you I've met so far, I've loved. I plan on loving every version still to come.",
+    "This isn't the honeymoon kind of love anymore. It's the choosing-you-on-purpose kind, and I like that one better.",
+    "Whatever happens next, I want it to happen next to you."
+  ];
+
+  function buildNotes(id, items) {
+    const grid = document.getElementById(id);
+    items.forEach(item => {
+      const note = document.createElement('div');
+      note.className = 'note';
+      note.innerHTML = `
+        <div class="note-inner">
+          <div class="note-face note-front">${item.front}</div>
+          <div class="note-face note-back">${item.back}</div>
+        </div>`;
+      note.addEventListener('click', () => note.classList.toggle('flipped'));
+      grid.appendChild(note);
+    });
+  }
+
+  Object.entries(notesData).forEach(([id, items]) => buildNotes(id, items));
+
+  const foreverList = document.getElementById('forever-list');
+  foreverData.forEach(text => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    foreverList.appendChild(li);
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.forever-list li').forEach(li => observer.observe(li));
+</script>
+
+</body>
+</html>
